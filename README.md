@@ -13,13 +13,13 @@ Indonesia’s geography makes it tricky to ensure schools are accessible across 
     Because of Mercator projections, it’s easy to get distorted view of how big some countries are. If you’re curious about true size of Indonesia, here’s how it compares to Europe:
   </summary>
 
-  <img src="./docs/indonesia-true-size.png">
+  <img src="./docs/indonesia-true-size.png" alt="Indonesia's true size compared with Europe">
 
 </details>
 
 ## Technical Details
 
-This project is my experiment with interactive big data visualizations for some upcoming projects. My goal is to see how less reources I can use to manage, process, and parse big data visualizations but the interactivity high. Here’s a breakdown of the choices I made and the reasons behind them.
+This project is my experiment with interactive big data visualizations for some upcoming projects. My goal is to see how few resources I can use to manage, process, and parse big data visualizations while keeping the interactivity high. Here’s a breakdown of the choices I made and the reasons behind them.
 
 ### Decisions On Stack
 
@@ -58,11 +58,11 @@ Since the main goal is interactivity, I want users to be able to customize anyth
 
 Duckdb offers extensions like SPATIAL extension that we can use to add more features to our apps, such as query data in specific location, radius-based searches, etc.
 
-If you wonder why not just run DuckDB on a server and send the binary results to the client?. this approach is also possible and one of my options, but every query send to server, the data must be transfered back to client even if it is same query or logically same. If we use duckdb wasm in client, every request to duckdb does not alwasy trigger network request if the data or partial data is already available in memory. So the more query you made, the faster query result is.
+If you wonder why not just run DuckDB on a server and send the binary results to the client?. this approach is also possible and one of my options, but every query send to server, the data must be transfered back to client even if it is same query or logically same. If we use duckdb wasm in client, every request to duckdb does not always trigger network request if the data or partial data is already available in memory. So the more query you made, the faster query result is.
 
 #### Maplibre GL & Deck.gl
 
-Maplibre GL is fork of MapBox when mapbox use propertiary license. This fork offer features almost same in mapbox. We use maplibre and deck.gl to visualize hundreds thousand of Point Of Interest without lag and more performants.
+Maplibre GL is fork of MapBox when mapbox use proprietary license. This fork offer features almost same in mapbox. We use maplibre and deck.gl to visualize hundreds thousand of Point Of Interest without lag and more performant.
 
 #### Web Worker for Post Processing
 
@@ -72,7 +72,7 @@ After the data’s queried, we need to process the result, like calculating for 
 
 > geometry column in duckdb need to return as WKB in the query, then we can transform it to FLoat64Array. because, geometry column used in duckdb is not common format, so we need another binary format for geometry, CMIIW. ([source](https://duckdb.org/2023/04/28/spatial.html#example-usage))
 
-To get better perfomance when visualizing data in maplibre, we utilizing binary format or [TypedArray](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) to store coordinates and colors data, like Uint8Array, Float64Array, etc, as stated [here](https://deck.gl/docs/developer-guide/performance#use-binary-data), it has more performance benefits. This operations happens in this web worker, check [schools-worker](./src/services/worker-point.ts) and [grid-worker](./src/services/worker-grid.ts).
+To get better performance when visualizing data in maplibre, we utilizing binary format or [TypedArray](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) to store coordinates and colors data, like Uint8Array, Float64Array, etc, as stated [here](https://deck.gl/docs/developer-guide/performance#use-binary-data), it has more performance benefits. This operations happens in this web worker, check [schools-worker](./src/services/worker-point.ts) and [grid-worker](./src/services/worker-grid.ts).
 
 Using web worker in solid is easy, just store worker object in [solid store](./src/stores.ts) then you can listen worker message from multiple components.
 
@@ -90,7 +90,7 @@ I have plan to try something like this, may be using another database engine lik
 
 ## How To Use This Apps
 
-This website is built as playground, wtwo query handlers: one for querying school locations (Points of Interest) and the other for the population grid. and each has only one data source `sekolah.parquet` and `popgrid.parquet`. All query results will be processed before being displayed on the maps. You can query whatever you want, like filtering only specific conditions or display all of data, As long as you follow the rules, your query and the data will be display correctly on maps.
+This website is built as playground, with two query handlers: one for querying school locations (Points of Interest) and the other for the population grid. and each has only one data source `sekolah.parquet` and `popgrid.parquet`. All query results will be processed before being displayed on the maps. You can query whatever you want, like filtering only specific conditions or display all of data, As long as you follow the rules, your query and the data will be display correctly on maps.
 
 > Sekolah is Indonesian words means 'schools' in english
 
@@ -106,7 +106,7 @@ You can return any columns from your query, but to display the data on the maps,
 | `color`                          | no       | `-`     | We will generate a legend based on this column. After the query is completed, we will compare it to generate colors based on the values and the total colors used. You can use any column, but return the column name as `color`                                |
 | `radius`                         | no       | `50`    | Similar to the color, you can customize the radius (in meters) of each point by returning a `radius` column.                                                                                                                                                    |
 
-Additional columns from you query, such as `nama`, `pd` or others, etc (refers to [this](#metadata)) and this column will be shown in tooltip only when you hover the data.
+Additional columns from your query, such as `nama`, `pd` or others, etc (refers to [this](#metadata)) and this column will be shown in tooltip only when you hover the data.
 
 ### Population Density
 
@@ -160,7 +160,7 @@ Here is sample query if you want to use
 
 ## Data
 
-For this purpose, we use two data sources: Registered Indonesia Schools and a Population Density Map. These datasets are collected and processed before being presented on a web-based platform. For easy of use, we use parquet for final data
+For this purpose, we use two data sources: Registered Indonesia Schools and a Population Density Map. These datasets are collected and processed before being presented on a web-based platform. For ease of use, we use parquet for final data
 
 ### Registered Indonesia Schools
 

@@ -17,7 +17,7 @@ You can return any columns from your query, but to display the data on the maps,
 | `color`                          | no       | `-`     | We will generate a legend based on this column. After the query is completed, we will compare it to generate colors based on the values and the total colors used. You can use any column, but return the column name as `color`                                |
 | `radius`                         | no       | `50`    | Similar to the color, you can customize the radius (in meters) of each point by returning a `radius` column.                                                                                                                                                    |
 
-Additional columns from you query, such as `nama`, `pd` or others, etc (refers to metadata bellow) and this column will be shown in tooltip only when you hover the data.
+Additional columns from your query, such as `nama`, `pd` or others, etc (refers to metadata below) and this column will be shown in tooltip only when you hover the data.
 
 ### Metadata
 

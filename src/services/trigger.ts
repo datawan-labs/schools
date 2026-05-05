@@ -15,7 +15,7 @@ export const triggerPointQuery = async (query: string) => {
 
   if (!result) return;
 
-  toast.loading("procesing point data...", { id: "point" });
+  toast.loading("processing point data...", { id: "point" });
 
   const table = tableToIPC(result);
 
@@ -34,7 +34,7 @@ export const triggerGridQuery = async (query: string) => {
 
   if (!result) return;
 
-  toast.loading("procesing grid data...", { id: "grid" });
+  toast.loading("processing grid data...", { id: "grid" });
 
   const table = tableToIPC(result);
 
